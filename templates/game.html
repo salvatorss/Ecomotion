@@ -1,0 +1,152 @@
+{% extends "base.html" %} {% load static %} {% block main %}
+<div id="ko" class="flex flex-col items-center justify-center bg-cover bg-no-repeat bg-center" style="background-image: url('/static/img/bg.png'); height:69vh;">
+    <style>
+        /* Animations similar to the first template */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        #ko {
+            background-size: cover;
+            background-repeat: no-repeat;
+            font-family: 'Arial', sans-serif;
+            color: #2f855a; /* Darker green for text */
+            position: relative;
+            overflow: hidden;
+        }
+
+        h2 {
+            color: #38a169; /* Match color scheme */
+            animation: fadeIn 0.6s ease-out, float 4s ease-in-out infinite;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .tile-container {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .tile {
+            background-color: #38a169; /* Match color scheme */
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .tile:hover {
+            background-color: #2f855a; /* Darker green on hover */
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .tile-text, .tile-header {
+            color: #f0fff4; /* Light green text for contrast */
+        }
+
+        .tile-icon {
+            color: #f0fff4; /* Light green for icons */
+            animation: pulse 2s infinite;
+        }
+
+        /* Eco-floating icons */
+        .eco-float {
+            position: absolute;
+            z-index: 0;
+            opacity: 0.7;
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+            font-size: 2rem;
+        }
+
+        .leaf { top: 10%; left: 5%; animation-delay: 0.2s; }
+        .water-drop { top: 20%; right: 8%; animation-delay: 0.4s; }
+        .cloud { top: 15%; right: 15%; animation-delay: 0.6s; }
+        .recycle { bottom: 15%; left: 10%; animation-delay: 0.8s; }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .eco-float {
+                display: none;
+            }
+        }
+    </style>
+
+    <!-- Floating eco icons like in the first template -->
+    <div class="eco-float leaf">🍃</div>
+    <div class="eco-float water-drop">💧</div>
+    <div class="eco-float cloud">☁️</div>
+    <div class="eco-float recycle">♻️</div>
+
+    <div class="min-h-screen px-8 py-6 flex flex-col gap-2 items-center justify-center bg-cover bg-no-repeat bg-center">
+        <h2 class="text-white text-xl font-bold mb-6">🎮Games</h2>
+        
+        <div class="tile-container flex flex-wrap gap-8 justify-center">
+            
+            <!-- AirGuard Tile -->
+            <a href="{{"/carbon_footprint_game"}}" class="transform transition duration-300 ease-in-out">
+                <div class="tile bg-blue-800 rounded-2xl overflow-hidden shadow-lg w-44 h-72 flex flex-col items-center justify-between p-4 text-white">
+                    <span class="tile-icon text-4xl">🐾</span>
+                    <h3 class="tile-header font-semibold text-lg">Carbon Print</h3>
+                    <p class="tile-text text-xs text-center">
+                        Tracks pollution levels and air quality in urban & rural areas.
+                    </p>
+                </div>
+            </a>
+            
+            <!-- AquaGuard Tile -->
+            <a href="{{"/eco_shopping_game"}}" class="transform transition duration-300 ease-in-out">
+                <div class="tile bg-cyan-800 rounded-2xl overflow-hidden shadow-lg w-44 h-72 flex flex-col items-center justify-between p-4 text-white">
+                    <span class="tile-icon text-4xl">🛒</span>
+                    <h3 class="tile-header font-semibold text-lg">Eco shopping</h3>
+                    <p class="tile-text text-xs text-center">
+                        Monitors water purity, pH levels, and contamination alerts.
+                    </p>
+                </div>
+            </a>
+            
+            <!-- Forest Tile -->
+            <a href="#" class="transform transition duration-300 ease-in-out">
+                <div class="tile bg-green-800 rounded-2xl overflow-hidden shadow-lg w-44 h-72 flex flex-col items-center justify-between p-4 text-white">
+                    <span class="tile-icon text-4xl">⌚</span>
+                    <h3 class="tile-header font-semibold text-lg">Coming Soon....</h3>
+                    <p class="tile-text text-xs text-center">
+                    </p>
+                </div>
+            </a>
+            
+            <!-- SoilGuard Tile -->
+        </div>
+    </div>
+</div>
+
+<script>
+    // Add an entry animation when the page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        const tiles = document.querySelectorAll('.tile');
+        tiles.forEach((tile, index) => {
+            tile.style.opacity = '0';
+            tile.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                tile.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                tile.style.opacity = '1';
+                tile.style.transform = 'translateY(0)';
+            }, 100 * (index + 1));
+        });
+    });
+</script>
+{% endblock main %}

@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block main %}
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #e6f7ec;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      padding: 30px;
+      max-width: 500px;
+      text-align: center;
+      animation: popIn 0.5s ease;
+    }
+
+    @keyframes popIn {
+      from {
+        transform: scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    h2 {
+      color: #2e7d32;
+      font-size: 2rem;
+    }
+
+    .eco-points {
+      font-size: 2.2rem;
+      color: #388e3c;
+      margin: 15px 0;
+    }
+
+    .carbon-saved {
+      margin: 10px 0;
+      font-size: 1.2rem;
+      color: #555;
+    }
+
+    .fact {
+      background: #d0f0c0;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+      font-style: italic;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 25px;
+      background: #43a047;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #2e7d32;
+    }
+
+    .coin {
+      font-size: 2.5rem;
+      animation: drop 1s ease forwards;
+      color: #f9a825;
+      margin-top: 15px;
+    }
+
+    @keyframes drop {
+      0% {
+        transform: translateY(-50px);
+        opacity: 0;
+      }
+      100% {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+  </style>
+
+
+<div class="card">
+  <h2>🎉 Game Complete!</h2>
+  <div class="eco-points">You earned <strong>{{ score }}</strong> EcoTokens</div>
+  <div class="carbon-saved">You saved approximately <strong>{{ carbon_saved }} kg CO₂</strong> this round.</div>
+  <div class="fact">🌿 {{ fact }}</div>
+  <div class="carbon-saved">Your total EcoTokens: <strong>{{ points }}</strong></div>
+  <div class="coin">💰 +{{ score }}</div>
+  <a href="{% url 'carbon_footprint_game' %}" class="btn">🔁 Play Again</a>
+  <a href="/">Home</a>
+</div>
+
+{% comment %} <audio id="rewardSound" src="{% static 'sounds/coin.mp3' %}" preload="auto"></audio> {% endcomment %}
+
+<script>
+  // Play reward sound on load
+  window.onload = () => {
+    document.getElementById('rewardSound').play();
+  };
+</script>
+
+{% endblock main %}

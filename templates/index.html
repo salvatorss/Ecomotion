@@ -1,0 +1,682 @@
+{% extends "base.html" %}
+{% load static %}
+{% block main %}
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+}
+
+.hr{
+    /* background-color: #f5f7fa; */
+    color: #333;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.dashboard {
+    /* background-color: #fff; */
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+    padding: 30px;
+}
+
+.header {
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eaeaea;
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #4CAF50;
+}
+
+.header p {
+    color: #a6a6a6;
+    font-size: 16px;
+}
+
+.wave {
+    animation: wave 1s ease-in-out infinite;
+    display: inline-block;
+    transform-origin: bottom right;
+}
+
+@keyframes wave {
+    0% { transform: rotate(0deg); }
+    25% { transform: rotate(10deg); }
+    50% { transform: rotate(0deg); }
+    75% { transform: rotate(10deg); }
+    100% { transform: rotate(0deg); }
+}
+
+.main-content {
+    display: flex;
+    margin-top: 20px;
+    gap: 20px;
+}
+
+.left-panel {
+    flex: 3;
+}
+
+.right-panel {
+    flex: 1;
+    /* background-color: #f9f9f9; */
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.eco-impact {
+    /* background-color: #fff; */
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+}
+
+.eco-impact h2 {
+    color: #a6a6a6;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    /* color: #444; */
+    display: flex;
+    align-items: center;
+}
+
+.seedling {
+    margin-left: 8px;
+}
+
+.score {
+    font-size: 40px;
+    font-weight: 600;
+    color: #4caf50;
+    margin-bottom: 5px;
+}
+
+.eco-impact p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.progress-bar {
+    height: 8px;
+    background-color: #e9ecef;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+.progress {
+    height: 100%;
+    background-color: #4caf50;
+    width: 70%;
+    border-radius: 10px;
+}
+
+.month-points {
+    font-size: 14px;
+}
+
+.green-text {
+    color: #4caf50;
+    font-weight: 600;
+}
+
+.cards-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.card-icon {
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #444;
+}
+
+.soil h3 {
+    color: #4caf50;
+}
+
+.water h3 {
+    color: #2196f3;
+}
+
+.challenges h3 {
+    color: #ff5722;
+}
+
+.card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+    flex-grow: 1;
+    margin-bottom: 15px;
+}
+
+.button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+}
+
+.soil-button {
+    background-color: rgba(76, 175, 80, 0.1);
+    color: #4caf50;
+    border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+.soil-button:hover {
+    background-color: rgba(76, 175, 80, 0.2);
+}
+
+.water-button {
+    background-color: rgba(33, 150, 243, 0.1);
+    color: #2196f3;
+    border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+.water-button:hover {
+    background-color: rgba(33, 150, 243, 0.2);
+}
+
+.challenges-button {
+    background-color: rgba(255, 87, 34, 0.1);
+    color: #ff5722;
+    border: 1px solid rgba(255, 87, 34, 0.2);
+}
+
+.challenges-button:hover {
+    background-color: rgba(255, 87, 34, 0.2);
+}
+
+.eth-info {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+}
+
+.eth-amount {
+    font-size: 32px;
+    font-weight: 600;
+    color: #4caf50;
+    margin-bottom: 5px;
+}
+
+.eth-info p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+.connect-button {
+    background-color: #4caf50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.connect-button:hover {
+    background-color: #3d8b40;
+}
+
+.stats {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-box {
+    flex: 1;
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+}
+
+.stat-number {
+    font-size: 24px;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 5px;
+}
+
+.stat-box p {
+    color: #777;
+    font-size: 14px;
+}
+
+.streak {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 15px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+}
+
+.streak p {
+    font-size: 16px;
+    color: #444;
+}
+
+.streak-days {
+    font-weight: 600;
+    color: #ff5722;
+}
+
+.fire {
+    animation: flicker 1s ease-in-out infinite alternate;
+}
+
+@keyframes flicker {
+    0% { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+
+@media (max-width: 960px) {
+    .main-content {
+        flex-direction: column;
+    }
+    
+    .cards-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .right-panel {
+        margin-top: 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .cards-container {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<div style="background-image: url('/static/img/bg.png'); height:fit-content;">
+<a href="{% url 'redirect_to_second_default' %}" class="animated-btn">Join India biggest community</a>
+
+<style>
+    .animated-btn {
+      display: inline-block;
+      background-color: #14532d; /* Dark green */
+      color: white;
+      padding: 12px 24px;
+      border: 2px solid #14532d;
+      /* border-radius: 8px; */
+      font-size: 16px;
+      width: 100%;
+      font-weight: bold;
+      text-align: center;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    
+    .animated-btn:hover {
+      background-color: rgb(0, 0, 0);
+      color: #84d3a4;
+      transform: scale(1.05);
+      box-shadow: 0 0 10px rgba(20, 83, 45, 0.4);
+    }
+    </style>
+<div class="hr">
+    <div class="container">
+        <div class="dashboard">
+            <div class="header">
+                <h1>Bonjour, {{user.username|capfirst}} <span class="wave">👋</span></h1>
+                <p>Let's make today a green journey!</p>
+            </div>
+            {% if user.is_authenticated %}
+            <div class="main-content">
+                <div class="left-panel">
+                    <div class="eco-impact">
+                        <h2>Today's Eco Impact <span class="seedling">🌱</span></h2>
+                        <div class="score">{{sc}}</div>
+                        <p>eco-points earned today (Soil, Air, Water Actions)</p>
+                        <div class="progress-bar">
+                            <div class="progress" id="todayProgress"></div>
+                        </div>
+                        <p class="month-points"><span class="green-text">128 eco-points</span> this month!</p>
+                    </div>
+                    <div class="graph-card pb-4">
+                        <div class="graph-title" style="color: #a6a6a6;">
+                            <span>Weekly Carbon Footprint</span>
+                            <span style="font-size: 0.9rem;">📈</span>
+                        </div>
+                        <div class="graph-container">
+                            <svg width="100%" height="100%" viewBox="0 0 800 200" preserveAspectRatio="none">
+                                <!-- Y-axis labels -->
+                                <text x="10" y="20" font-size="12" fill="#666">12kg</text>
+                                <text x="10" y="70" font-size="12" fill="#666">9kg</text>
+                                <text x="10" y="120" font-size="12" fill="#666">6kg</text>
+                                <text x="10" y="170" font-size="12" fill="#666">3kg</text>
+                                <text x="10" y="195" font-size="12" fill="#666">0kg</text>
+                                
+                                <!-- X-axis labels -->
+                                <text x="50" y="195" font-size="12" fill="#666">Mon</text>
+                                <text x="150" y="195" font-size="12" fill="#666">Tue</text>
+                                <text x="250" y="195" font-size="12" fill="#666">Wed</text>
+                                <text x="350" y="195" font-size="12" fill="#666">Thu</text>
+                                <text x="450" y="195" font-size="12" fill="#666">Fri</text>
+                                <text x="550" y="195" font-size="12" fill="#666">Sat</text>
+                                <text x="650" y="195" font-size="12" fill="#666">Sun</text>
+                                
+                                <!-- Target line -->
+                                <line x1="40" y1="70" x2="700" y2="70" stroke="#FF9800" stroke-width="2" stroke-dasharray="5,5"/>
+                                
+                                <!-- Area chart -->
+                                <defs>
+                                    <linearGradient id="areaGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#4CAF50" stop-opacity="0.8"/>
+                                        <stop offset="100%" stop-color="#4CAF50" stop-opacity="0.1"/>
+                                    </linearGradient>
+                                </defs>
+                                
+                                <path d="M40,100 C80,110 120,120 150,110 C180,100 220,80 250,50 C280,30 320,60 350,90 C380,110 420,110 450,100 C480,90 520,90 550,50 C580,30 620,60 650,80 C680,95 700,95 700,95 L700,180 L40,180 Z" 
+                                      fill="url(#areaGradient)" stroke="#4CAF50" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        
+                    </div>
+                            
+                    <div class="cards-container">
+                        <div class="card">
+                            <div class="card-icon soil">🪴</div>
+                            <h3>Soil AirGuard</h3>
+                            <p>Monitor & improve soil and air health. Log eco-friendly actions to earn extra points!</p>
+                            <button class="button soil-button">View Details</button>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-icon water">💧</div>
+                            <h3>Water Conservation</h3>
+                            <p>Track water-saving steps and unlock rewards. Help the planet with every action you log!</p>
+                            <button class="button water-button">View Details</button>
+                        </div>
+                        
+                        <div class="card">
+                            <div class="card-icon challenges">🎯</div>
+                            <h3>Challenges & Game</h3>
+                            <p>Take part in eco-challenges & play fun games. Complete tasks for Ethereum rewards!</p>
+                            <button class="button challenges-button">View Challenges</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="right-panel">
+                    <div class="eth-info" style="margin-top: 5vh;">
+                        <div class="eth-amount">0.03</div>
+                        <p>ETH Earned</p>
+                        <button class="connect-button">Connect MetaMask</button>
+                    </div>
+                    
+                    <div class="stats">
+                        <div class="stat-box">
+                            <div class="stat-number">48</div>
+                            <p>Challenges</p>
+                        </div>
+                        <div class="stat-box">
+                            <div class="stat-number">5</div>
+                            <p>Achievements</p>
+                        </div>
+                    </div>
+                    
+                    <div class="streak">
+                        <p>Streak: <span class="streak-days">7 days</span> <span class="fire">🔥</span></p>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <br>
+           <p style="color: white;">Please Login first <a href="{{"login_view"}}" style="text-decoration: none; color: green;"><button>Login</button></a></p> 
+            {% endif %}
+        </div>
+    </div>
+</div>
+</div>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+    // Initialize the progress bar
+    const todayProgress = document.getElementById('todayProgress');
+    setProgressWidth(todayProgress, 70); // 70% progress for today
+    
+    // Add animation to the progress bar
+    animateProgress(todayProgress);
+    
+    // Add event listeners to buttons
+    addButtonEventListeners();
+    
+    // Initialize MetaMask connection
+    initMetaMask();
+    
+    // Set up notifications for eco-actions
+    setupNotifications();
+});
+
+function setProgressWidth(element, percentage) {
+    element.style.width = percentage + '%';
+}
+
+function animateProgress(element) {
+    let width = 0;
+    const targetWidth = parseFloat(element.style.width);
+    const interval = setInterval(function() {
+        if (width >= targetWidth) {
+            clearInterval(interval);
+        } else {
+            width += 1;
+            element.style.width = width + '%';
+        }
+    }, 10);
+}
+
+function addButtonEventListeners() {
+    // View Details buttons
+    const soilButton = document.querySelector('.soil-button');
+    const waterButton = document.querySelector('.water-button');
+    const challengesButton = document.querySelector('.challenges-button');
+    
+    soilButton.addEventListener('click', function() {
+        showDetails('soil');
+    });
+    
+    waterButton.addEventListener('click', function() {
+        showDetails('water');
+    });
+    
+    challengesButton.addEventListener('click', function() {
+        showDetails('challenges');
+    });
+    
+    // Connect MetaMask button
+    const connectButton = document.querySelector('.connect-button');
+    connectButton.addEventListener('click', connectMetaMask);
+}
+
+function showDetails(type) {
+    // In a real app, this would show detailed information about the selected category
+    console.log(`Showing details for: ${type}`);
+    
+    // Example alert to demonstrate functionality
+    let message = '';
+    
+    switch(type) {
+        case 'soil':
+            message = 'Soil & Air Quality: 🌱\nRecent Actions: Composting, Planted 2 trees\nEarned: 1.5 eco-points today';
+            break;
+        case 'water':
+            message = 'Water Conservation: 💧\nRecent Actions: 5-minute showers, Rain collection\nEarned: 1.2 eco-points today';
+            break;
+        case 'challenges':
+            message = 'Active Challenges: 🎯\n- Zero Waste Week: 3/7 days completed\n- Local Food Challenge: 2/5 tasks completed\nPotential Rewards: 0.01 ETH';
+            break;
+    }
+    
+    alert(message);
+}
+
+function initMetaMask() {
+    // Check if MetaMask is installed
+    if (typeof window.ethereum !== 'undefined') {
+        console.log('MetaMask is installed!');
+    } else {
+        console.log('MetaMask is not installed. Consider installing it: https://metamask.io/download.html');
+    }
+}
+
+async function connectMetaMask() {
+    // Connect to MetaMask
+    if (typeof window.ethereum !== 'undefined') {
+        try {
+            // Request account access
+            const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+            console.log('Connected to MetaMask!');
+            console.log('Account:', accounts[0]);
+            
+            // Update button text
+            const connectButton = document.querySelector('.connect-button');
+            connectButton.textContent = 'Connected ✓';
+            connectButton.disabled = true;
+            
+            // Example notification for successful connection
+            showNotification('Successfully connected to MetaMask!', 'success');
+        } catch (error) {
+            console.error('Error connecting to MetaMask:', error);
+            showNotification('Failed to connect to MetaMask', 'error');
+        }
+    } else {
+        alert('MetaMask is not installed. Please install it to use this feature.');
+    }
+}
+
+function setupNotifications() {
+    // This would be used to set up notifications for eco-actions
+    // For demonstration purposes, show a notification after a delay
+    setTimeout(() => {
+        showNotification('Remember to log your eco-actions today!', 'info');
+    }, 3000);
+}
+
+function showNotification(message, type = 'info') {
+    // Create notification element
+    const notification = document.createElement('div');
+    notification.className = `notification ${type}`;
+    notification.textContent = message;
+    
+    // Create close button
+    const closeButton = document.createElement('span');
+    closeButton.className = 'notification-close';
+    closeButton.innerHTML = '&times;';
+    closeButton.onclick = function() {
+        document.body.removeChild(notification);
+    };
+    
+    // Add close button to notification
+    notification.appendChild(closeButton);
+    
+    // Add notification to body
+    document.body.appendChild(notification);
+    
+    // Style the notification
+    Object.assign(notification.style, {
+        position: 'fixed',
+        bottom: '20px',
+        right: '20px',
+        backgroundColor: type === 'success' ? '#4caf50' : 
+                         type === 'error' ? '#f44336' : '#2196f3',
+        color: 'white',
+        padding: '15px',
+        borderRadius: '5px',
+        boxShadow: '0 4px 8px rgba(0,0,0,0.1)',
+        zIndex: '1000',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        minWidth: '250px',
+        maxWidth: '350px'
+    });
+    
+    Object.assign(closeButton.style, {
+        marginLeft: '10px',
+        cursor: 'pointer',
+        fontSize: '20px'
+    });
+    
+    // Auto remove after 5 seconds
+    setTimeout(() => {
+        if (document.body.contains(notification)) {
+            document.body.removeChild(notification);
+        }
+    }, 5000);
+}
+
+// Simulate some eco-activities over time
+function simulateEcoActivities() {
+    const activities = [
+        'Planted a tree (+1.0 points)',
+        'Used public transport (+0.5 points)',
+        'Conserved water (-15% usage)',
+        'Composted kitchen waste (+0.3 points)',
+        'Used reusable bags for shopping (+0.2 points)'
+    ];
+    
+    let count = 0;
+    
+    // Simulate activities every 10 seconds
+    const interval = setInterval(() => {
+        if (count >= activities.length) {
+            clearInterval(interval);
+            return;
+        }
+        
+        showNotification(`New eco-action recorded: ${activities[count]}`, 'success');
+        count++;
+    }, 10000);
+}
+
+// Call simulate function after page load (commented out for demo purposes)
+// setTimeout(simulateEcoActivities, 5000);
+</script>
+{% endblock main %}

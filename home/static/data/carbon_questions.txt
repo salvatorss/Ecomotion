@@ -1,0 +1,30 @@
+How will you travel today?|transport|car,Car 🚗|bike,Bike 🚲|bike
+What's for lunch?|food|meat,Meat 🍖|veg,Veg 🥗|veg
+Cooling preference?|cooling|ac,AC ❄️|fan,Fan 🌬️|fan
+How do you get to work?|commute|car,Drive 🚘|public,Public Transport 🚌|public
+Drink choice?|drink|bottle,Plastic Bottle 🧴|refill,Refillable Bottle 💧|refill
+Lighting?|light|incandescent,Incandescent 💡|led,LED Bulb 💡|led
+Shopping bag?|bag|plastic,Plastic Bag 🛍️|cloth,Cloth Bag 👜|cloth
+Dishwashing?|dishes|running,Running Water 🚿|basin,Basin Soak 🛁|basin
+Shower length?|shower|long,10 min+ 🚿|short,Quick Rinse 🧼|short
+Device charging?|charging|overnight,Overnight 🔌|timed,2 Hours ⏱️|timed
+Thermostat setting?|thermo|low,Low Energy 🌡️|high,High Energy 🔥|low
+Laundry?|laundry|hot,Hot Wash ♨️|cold,Cold Wash ❄️|cold
+Dry clothes?|drying|dryer,Machine Dryer 🌀|line,Line Dry 🌞|line
+Pet food?|petfood|beef,Beef 🥩|plant,Plant-Based 🌿|plant
+Energy source?|energy|coal,Coal Power 🏭|solar,Solar Panels ☀️|solar
+Transport habit?|habit|solo,Solo Car Ride 🚗|carpool,Carpool 🚙|carpool
+Vacation type?|vacation|flight,Flight ✈️|train,Train 🚆|train
+Paper use?|paper|single,Single Sided 📄|double,Double Sided 📄📄|double
+Printer use?|printer|paper,Always Print 🖨️|digital,Read on Screen 📱|digital
+Grocery habit?|grocery|packaged,Packaged Food 🍱|bulk,Bulk Food 🛒|bulk
+Toothbrush?|brush|plastic,Plastic 🪥|bamboo,Bamboo 🪥|bamboo
+Food waste?|foodwaste|trash,Trash Bin 🗑️|compost,Compost Bin 🌱|compost
+Clothes?|clothes|new,Always New 👕|reuse,Reuse & Thrift ♻️|reuse
+Furniture?|furniture|fast,Fast Furniture 🪑|reused,Reused/Upcycled ♻️|reused
+Work lunch?|lunch|takeout,Takeout with Plastic 🍱|tiffin,Bring Tiffin 🍲|tiffin
+Street travel?|street|cab,Cab 🚖|walk,Walk 🚶|walk
+Beverages?|beverage|can,Can 🥫|mug,Reusable Mug ☕|mug
+Napkin use?|napkin|paper,Paper Napkin 🧻|cloth,Cloth Napkin 🧼|cloth
+Home cooling?|homecool|open,Open Windows 🌬️|ac,AC ❄️|open
+Vegetable buying?|veggies|plasticbag,Plastic Bag 🛍️|basket,Reusable Basket 🧺|basket

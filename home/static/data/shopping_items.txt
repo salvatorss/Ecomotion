@@ -1,0 +1,5 @@
+Which apple packaging is more eco-friendly?|produce|loose,Loose apples|packaged,Pre-packaged apples|loose
+Which shopping bag is better for the environment?|bag|cloth,Reusable cloth bag|plastic,Plastic bag|cloth
+How would you buy rice?|grains|bulk,From bulk bins with your container|packaged,Pre-packaged in plastic|bulk
+Which dairy option has less environmental impact?|dairy|glass,Milk in glass bottles|plastic,Milk in plastic jugs|glass
+Which cleaning product option is better?|cleaners|refill,Refillable cleaning solution|new,New container each time|refill

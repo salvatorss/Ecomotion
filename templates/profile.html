@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block main %}
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: #f3f4f6;
+            margin: 0;
+            padding: 0;
+        }
+
+        .profile-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 2rem;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2d3748;
+        }
+
+        h3 {
+            margin-top: 30px;
+            color: #4a5568;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            padding: 10px 0;
+            font-size: 1rem;
+        }
+
+        strong {
+            color: #1a202c;
+        }
+
+        .btn-group {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .btn {
+            display: inline-block;
+            margin: 0 10px;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn.green {
+            background-color: #2f855a;
+        }
+
+        .btn.green:hover {
+            background-color: #276749;
+        }
+
+        .btn.red {
+            background-color: #c53030;
+        }
+
+        .btn.red:hover {
+            background-color: #9b2c2c;
+        }
+    </style>
+<div class="l">
+    <div class="profile-container">
+        <h1>👤 Welcome, {{ user.name }}!</h1>
+
+        <div class="section">
+            <h3>Account Details</h3>
+            <ul>
+                <li><strong>Username:</strong> {{ user.username }}</li>
+                <li><strong>Email:</strong> {{ user.email }}</li>
+                <li><strong>Name:</strong> {{ user.name }}</li>
+                <li><strong>Date Joined:</strong> {{ user.created_at|date:"F j, Y" }}</li>
+                <li><strong>Points (EcoTokens):</strong> {{ user.points }}</li>
+            </ul>
+        </div>
+
+        <div class="btn-group">
+            <a href="{% url 'reedem' %}" class="btn green">Redeem</a>
+            <a href="{% url 'carbon_footprint_game' %}" class="btn green">🌱 Play Game</a>
+            <a href="{% url 'logout' %}" class="btn red">🔒 Logout</a>
+
+        </div>
+    </div>
+</div>
+    {% endblock main %}

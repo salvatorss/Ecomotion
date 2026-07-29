@@ -1,0 +1,184 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block main %}
+<style>
+    .result-container {
+        max-width: 800px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+    }
+    
+    .result-card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        overflow: hidden;
+    }
+    
+    .result-header {
+        background: #28a745;
+        color: white;
+        padding: 1.5rem;
+        text-align: center;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    
+    .result-header h2 {
+        margin: 0;
+        font-weight: 600;
+        font-size: 1.5rem;
+    }
+    
+    .result-body {
+        padding: 2rem;
+        text-align: center;
+    }
+    
+    .trophy-icon {
+        max-height: 120px;
+        margin-bottom: 1.5rem;
+    }
+    
+    .congrats-message {
+        font-size: 1.5rem;
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 2rem;
+    }
+    
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .stat-card {
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        padding: 1.25rem 1rem;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+    
+    .stat-value {
+        font-size: 1.75rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #28a745;
+    }
+    
+    .stat-label {
+        color: #666;
+        font-size: 0.95rem;
+    }
+    
+    .fact-box {
+        background-color: rgba(40, 167, 69, 0.1);
+        border-left: 4px solid #28a745;
+        padding: 1.25rem;
+        border-radius: 8px;
+        text-align: left;
+        margin-bottom: 2rem;
+    }
+    
+    .fact-title {
+        font-weight: 600;
+        color: #28a745;
+        margin-bottom: 0.5rem;
+    }
+    
+    .action-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+    }
+    
+    .btn {
+        padding: 0.75rem 1.5rem;
+        border-radius: 30px;
+        font-weight: 500;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+    }
+    
+    .btn-primary {
+        background-color: #28a745;
+        color: white;
+    }
+    
+    .btn-primary:hover {
+        background-color: #218838;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn-outline {
+        background-color: transparent;
+        border: 1px solid #28a745;
+        color: #28a745;
+    }
+    
+    .btn-outline:hover {
+        background-color: rgba(40, 167, 69, 0.1);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    }
+    
+    @media (max-width: 768px) {
+        .stats-grid {
+            grid-template-columns: 1fr;
+        }
+        
+        .action-buttons {
+            flex-direction: column;
+        }
+    }
+</style>
+
+<div class="result-container">
+    <div class="result-card">
+        <div class="result-header">
+            <h2>Shopping Challenge Results</h2>
+        </div>
+        <div class="result-body">
+            <img src="{% static 'images/eco-shopping-trophy.png' %}" alt="Trophy" class="trophy-icon"
+                 onerror="this.src='https://cdnjs.cloudflare.com/ajax/libs/ionicons/5.5.2/collection/components/icon/svg/trophy-outline.svg'">
+            
+            <div class="congrats-message">
+                Great job, {{ request.user.username }}!
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value">{{ score }}</div>
+                    <div class="stat-label">Points Earned</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{ packaging_saved|floatformat:2 }} kg</div>
+                    <div class="stat-label">Packaging Saved</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value">{{ points }}</div>
+                    <div class="stat-label">Total EcoTokens</div>
+                </div>
+            </div>
+            
+            <div class="fact-box">
+                <h4 class="fact-title">Did You Know?</h4>
+                <p>{{ fact }}</p>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="{% url 'eco_shopping_game' %}" class="btn btn-primary">Play Again</a>
+                <a href="{% url 'reedem' %}" class="btn btn-outline">Redeem EcoTokens</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

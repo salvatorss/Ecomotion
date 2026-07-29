@@ -1,0 +1,203 @@
+{% extends "base.html" %}
+{% block main %}
+  <style>
+    .krsc{
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f7f9fc;
+      color: #333;
+      margin: 0;
+      padding: 40px;
+      text-align: center;
+    }
+    
+    h2 {
+      font-size: 28px;
+      margin-bottom: 30px;
+      color: #2c3e50;
+    }
+    
+    button {
+      background-color: #4f46e5;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 10px;
+      transition: background-color 0.3s ease;
+    }
+    
+    button:hover {
+      background-color: #3730a3;
+    }
+    
+    #walletAddress {
+      font-size: 16px;
+      color: #2e7d32;
+      margin-top: 10px;
+    }
+    
+    #mintStatus {
+      font-size: 16px;
+      margin-top: 20px;
+      color: #00695c;
+      font-weight: bold;
+    }
+    
+    hr {
+      margin: 30px auto;
+      width: 50%;
+      border: 1px solid #ddd;
+    }
+
+    .error {
+      color: #d32f2f;
+      margin-top: 10px;
+    }
+
+    .token-info {
+      background-color: #e8f5e9;
+      padding: 10px;
+      border-radius: 8px;
+      display: inline-block;
+      margin: 10px 0;
+    }
+  </style>
+<div class="krsc">
+  <h2>ECO Token Reward Center</h2>
+  <div class="token-info">
+    Token: <strong>ECO</strong> | Symbol: <strong>E</strong>
+  </div>
+  <button id="connectButton">Connect Wallet</button>
+  <p id="walletAddress">Not connected</p>
+  <p id="connectionError" class="error"></p>
+  
+  <hr>
+  
+  <button id="mintButton" disabled>Redeem 100 Points (Get 1 ECO Token)</button>
+  <p id="mintStatus"></p>
+  
+  <!-- Important: Make sure this script tag actually loads! -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+  
+  <script>
+    // Define these variables to check if ethers loaded
+    let ethersDefined = false;
+    
+    // Check if ethers is available
+    window.addEventListener('DOMContentLoaded', function() {
+      setTimeout(function() {
+        if (typeof ethers !== 'undefined') {
+          console.log('Ethers.js loaded successfully');
+          ethersDefined = true;
+          initializeApp();
+        } else {
+          document.getElementById('connectionError').innerText = 
+            "Failed to load ethers.js library. Please check your internet connection and try refreshing the page.";
+          console.error('Ethers.js failed to load');
+        }
+      }, 500); // Small delay to ensure the library has time to load
+    });
+    
+    function initializeApp() {
+      const connectButton = document.getElementById('connectButton');
+      const mintButton = document.getElementById('mintButton');
+      const walletDisplay = document.getElementById('walletAddress');
+      const mintStatus = document.getElementById('mintStatus');
+      const connectionError = document.getElementById('connectionError');
+      
+      let provider, signer, userAddress;
+      
+      const contractAddress = "0x5cfB11f5416b1FCF81DF1C9c404F67D6e36f71dd";
+      const contractABI = [
+        "function mint(address to, uint256 amount) public"
+      ];
+      
+      // Check if MetaMask is installed
+      if (typeof window.ethereum !== 'undefined') {
+        console.log('MetaMask is installed!');
+        
+        // Listen for account changes
+        window.ethereum.on('accountsChanged', function (accounts) {
+          if (accounts.length === 0) {
+            // User disconnected their wallet
+            walletDisplay.innerText = "Not connected";
+            mintButton.disabled = true;
+          } else {
+            connectWallet(); // Reconnect with the new account
+          }
+        });
+      } else {
+        connectionError.innerText = "MetaMask not detected. Please install MetaMask to continue.";
+        connectButton.disabled = true;
+      }
+      
+      async function connectWallet() {
+        connectionError.innerText = "";
+        
+        if (typeof window.ethereum !== 'undefined') {
+          try {
+            // Using ethers v5 syntax
+            provider = new ethers.providers.Web3Provider(window.ethereum);
+            const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+            
+            if (accounts.length > 0) {
+              signer = provider.getSigner();
+              userAddress = await signer.getAddress();
+              walletDisplay.innerText = "Connected: " + userAddress.substring(0, 6) + "..." + userAddress.substring(userAddress.length - 4);
+              mintButton.disabled = false;
+            } else {
+              walletDisplay.innerText = "No accounts found. Please unlock MetaMask.";
+            }
+          } catch (error) {
+            console.error(error);
+            if (error.code === 4001) {
+              // User rejected the connection
+              connectionError.innerText = "Connection rejected. Please try again.";
+            } else {
+              connectionError.innerText = "Error connecting to wallet: " + error.message;
+            }
+          }
+        } else {
+          connectionError.innerText = "MetaMask not detected. Please install MetaMask to continue.";
+        }
+      }
+      
+      async function mintTokens() {
+        if (!signer) {
+          connectionError.innerText = "Please connect wallet first.";
+          return;
+        }
+        
+        mintStatus.innerText = "";
+        
+        try {
+          const contract = new ethers.Contract(contractAddress, contractABI, signer);
+          const amount = ethers.utils.parseUnits("1", 18); // 1 ECO token with 18 decimals
+          
+          mintStatus.innerText = "Requesting transaction approval...";
+          
+          const tx = await contract.mint(userAddress, amount);
+          mintStatus.innerText = "Minting in progress... Please wait for confirmation.";
+          
+          await tx.wait();
+          mintStatus.innerText = "✅ 1 ECO token (E) minted successfully!";
+        } catch (err) {
+          console.error(err);
+          if (err.code === 4001) {
+            mintStatus.innerText = "Transaction rejected by user.";
+          } else if (err.message && err.message.includes("insufficient funds")) {
+            mintStatus.innerText = "❌ Insufficient funds for transaction.";
+          } else {
+            mintStatus.innerText = "❌ Mint failed: " + (err.reason || err.message || "Unknown error");
+          }
+        }
+      }
+      
+      connectButton.onclick = connectWallet;
+      mintButton.onclick = mintTokens;
+    }
+  </script>
+</div>
+{% endblock main %}

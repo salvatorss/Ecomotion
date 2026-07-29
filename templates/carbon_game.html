@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block main %}
+  <style>
+    .carbon_game{
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f0f8f5;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .game-box {
+      background: #fff;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+      max-width: 600px;
+      width: 100%;
+      position: relative;
+    }
+    h2 {
+      color: #2f855a;
+    }
+    .question {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 20px;
+      background: #38a169;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    button:hover {
+      background: #2f855a;
+    }
+    .progress-container {
+      width: 100%;
+      background-color: #e2e8f0;
+      border-radius: 10px;
+      height: 15px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      background-color: #38a169;
+      width: 0%;
+      transition: width 0.5s ease-in-out;
+    }
+    #token-animation {
+      position: fixed;
+      bottom: 100px;
+      right: 30px;
+      font-size: 24px;
+      color: #f6ad55;
+      animation: bounce 2s ease-in-out;
+      display: none;
+      z-index: 1000;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-20px); }
+    }
+  </style>
+<div class="carbon_game">
+  <div class="game-box">
+    <h2>Carbon Footprint Challenge 🌍</h2>
+
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <form method="POST" onsubmit="return handleSubmit();">
+      {% csrf_token %}
+      <p class="question"><strong>{{ round.question }}</strong></p>
+
+      {% for value, label in round.options %}
+        <label><input type="radio" name="{{ round.name }}" value="{{ value }}" required> {{ label }}</label>
+      {% endfor %}
+
+      <br><button type="submit">Next</button>
+    </form>
+  </div>
+
+  <div id="token-animation">🪙 +10 EcoTokens!</div>
+
+  <audio id="coin-sound" src="/static/audio/coin.mp3" preload="auto"></audio>
+
+  <script>
+    function playSound() {
+      document.getElementById('coin-sound').play();
+    }
+
+    function showTokenAnimation() {
+      const tokenEl = document.getElementById('token-animation');
+      tokenEl.style.display = 'block';
+      setTimeout(() => {
+        tokenEl.style.display = 'none';
+      }, 2000);
+    }
+
+    function handleSubmit() {
+      // On correct answer you can adjust logic using Django context variables if needed
+      {% if round.correct == submitted_answer %}
+        playSound();
+        showTokenAnimation();
+      {% endif %}
+      return true;
+    }
+
+    // Update progress bar
+    const current = {{ round_number }};
+    const total = {{ total_rounds }};
+    const percentage = Math.floor((current / total) * 100);
+    document.getElementById('progressBar').style.width = percentage + '%';
+  </script>
+</div>
+  {% endblock main %}

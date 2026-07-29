@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Ecomotion</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+        }
+        :root {
+            --primary-color: #4CAF50;
+            --water-color: #2196F3;
+            --challenge-color: #FF5722;
+            --background-color: #f5f7f9;
+            --card-bg: #ffffff;
+            --text-color: #333;
+            --border-color: #e0e0e0;
+        }
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 9999;
+            backdrop-filter: blur(10px);
+            padding: 7px 10px;
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-bottom: 1px solid #ddd;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .navbar-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px;
+            padding: 0 16px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .navbar-left,
+        .navbar-center,
+        .navbar-right {
+            display: flex;
+            align-items: center;
+        }
+
+        .navbar-left .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .navbar-left .menu-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .navbar-center {
+            display: none;
+        }
+
+        .navbar-center .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .navbar-center .nav-item:hover {
+            background: rgba(0, 123, 255, 0.08);
+        }
+
+        .navbar-center .nav-item.active {
+            background: rgba(0, 123, 255, 0.12);
+            color: #007bff;
+            font-weight: 600;
+        }
+
+        .navbar-right .notification-btn,
+        .navbar-right .profile-btn {
+            background: none;
+            border: none;
+            padding: 8px;
+            border-radius: 50%;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.3s ease;
+        }
+
+        .navbar-right .notification-btn:hover,
+        .navbar-right .profile-btn:hover {
+            background: #f0f0f0;
+        }
+
+        .navbar-right .notification-btn .badge {
+            position: absolute;
+            top: 4px;
+            right: 4px;
+            width: 8px;
+            height: 8px;
+            background: #28a745;
+            border-radius: 50%;
+        }
+
+        .navbar-right .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 8px;
+            background: #f0f0f0;
+            transition: background 0.3s ease;
+        }
+
+        .navbar-right .profile-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .navbar-right .profile-avatar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: #28a745;
+            color: #fff;
+            border-radius: 50%;
+        }
+
+        @media (min-width: 768px) {
+            .navbar-left .menu-btn {
+                display: none;
+            }
+
+            .navbar-center {
+                display: flex;
+                gap: 8px;
+            }
+        }
+
+        /* Dropdown style improvements */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-btn {
+            background: none;
+            border: none;
+            padding: 8px 16px;
+            cursor: pointer;
+            border-radius: 8px;
+            background: #f0f0f0;
+            transition: background 0.3s ease;
+        }
+
+        .dropdown-btn:hover {
+            background: #e0e0e0;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #fff;
+            min-width: 180px;
+            box-shadow: 0 10px 18px rgba(0, 0, 0, 0.15);
+            z-index: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .dropdown-content .dropdown-item {
+            padding: 12px 16px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .dropdown-content .dropdown-item:hover {
+            background-color: #f1f1f1;
+        }
+
+        .dropdown:hover .dropdown-content {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .navbar-center .nav-item.active {
+                            background-color: #4CAF50;
+                            color: white;
+        }
+        .navbar-center .nav-item {
+                            background-color: transparent;
+                            color: inherit;
+                        }
+                        .navbar-center .nav-item.active {
+                            background-color: var(--primary-color);
+                            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar" style="font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;">
+        <div class="navbar-container">
+            <!-- Left Section -->
+            <div class="navbar-left">
+                <button class="menu-btn">
+                    <span>&#9776;</span>
+                </button>
+                <div class="logo" style="font-size: 1.5rem;
+                font-weight: bold;
+                color: var(--primary-color);">EcoMotion</div>
+            </div>
+
+            <!-- Center Section -->
+            {% if not game_active %}
+            <nav class="navbar-center" style="font-size: 1rem;
+            color: var(--primary-color);">
+                <div class="nav-item">
+                    <a href="/" onclick="setActiveTab('dashboard')" style="text-decoration: none; color: inherit;">
+                        <span>📊 Dashboard</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="/game" onclick="setActiveTab('commute')" style="text-decoration: none; color: inherit;">
+                        <span>🎮 Games</span>
+                    </a>
+                </div>
+                <div class="nav-item">
+                    <a href="/carbon" onclick="setActiveTab('commute')" style="text-decoration: none; color: inherit;">
+                        <span>🌱 Carbon Footprint</span>
+                    </a>
+                </div>
+            </nav>
+            
+            {% else %}
+            <nav class="navbar-center">
+                <div class="nav-item" onclick="setActiveTab('dashboard')">
+                    <span>🏠</span>
+                    <span><a href="/" style="text-decoration: none; color: black;"> Home</a></span>
+                </div>
+            </nav>
+            {% endif %}
+
+            <!-- Right Section -->
+            <div class="dropdown">
+                <div class="navbar-right dropdown-btn">
+                    <button class="profile-btn">
+                        {% if user.is_authenticated %}
+                        <span style="font-size: 2vh; color:black">{{user.username}}</span>
+                        <div class="profile-avatar">A</div>
+                        {% else %}
+                        <div class="dropdown-item" > <a href="{% url 'login' %}" style="text-decoration: none; color: black;">Sign In</a></div>
+                        {% endif %}
+                    </button>
+                </div>
+                <div class="dropdown-content">
+                    {% if user.is_authenticated %}
+                    <div class="dropdown-item">My Score: {{user.points}}</div>
+                    <div class="dropdown-item"><a href="/profile" style="text-decoration: none; color: black;">My Account</a></div>
+                    <div class="dropdown-item" > <a href="{% url 'logout' %}" style="text-decoration: none; color: black;">Sign Out</a></div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <script>
+        let activeTab = 'dashboard';
+
+        function setActiveTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            const activeItem = document.querySelector(`.nav-item:nth-child(${getTabIndex(tab)})`);
+            if (activeItem) activeItem.classList.add('active');
+        }
+
+        function getTabIndex(tab) {
+            switch (tab) {
+                case 'dashboard': return 1;
+                case 'commute': return 2;
+                case 'carbon': return 3;
+                case 'profile': return 4;
+                default: return 1;
+            }
+        }
+
+        function handleAccount() {
+            alert('Navigating to My Account...');
+        }
+
+        function handleSign() {
+            alert('Toggling Sign In/Sign Out...');
+        }
+
+        // Set initial active tab
+        setActiveTab(activeTab);
+    </script>
+    <div style="min-height: 68vh;">
+    {% block main %}
+    {% endblock main %}
+    </div>
+    <style> 
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px 0;
+            bottom: 0;
+            width: 100%;
+            border-top: 1px solid #ddd;
+        }
+
+        .footer .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .footer h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .footer p, .footer ul, .footer li {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            color: #555;
+        }
+
+        .footer ul {
+            padding-left: 0;
+        }
+
+        .footer ul.social-icons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer ul.social-icons li a {
+            text-decoration: none;
+            color: #555;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+
+        .footer ul.social-icons li a:hover {
+            color: #007bff;
+        }
+
+        .footer ul.quick-links li a {
+            text-decoration: none;
+            color: #555;
+            transition: color 0.3s;
+        }
+
+        .footer ul.quick-links li a:hover {
+            color: #007bff;
+        }
+
+        .footer .text-center {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: #777;
+        }
+    </style>
+
+    <script>
+        document.querySelectorAll('.footer a').forEach(link => {
+            link.addEventListener('click', event => {
+                event.preventDefault();
+                alert(Navigating to: ${link.textContent});
+            });
+        });
+    </script>
+    <footer class="footer" style=" color: #289E53; font-family: 'Poppins', Arial, sans-serif; width: 100%;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap;">
+            <div class="footer-content" style="flex: 1; min-width: 200px;">
+                <h3>About Us</h3>
+                <p>We are committed to providing the best services for a sustainable future.</p>
+            </div>
+            <div class="social-links" style="flex: 1; min-width: 200px;">
+                <h3>Follow Us</h3>
+                <ul class="social-icons" style="display: flex; gap: 10px; padding: 0; list-style: none;">
+                    <li><a href="#" style="color: #289E53; text-decoration: none;"><span>🌐</span> Facebook</a></li>
+                    <li><a href="#" style="color: #289E53; text-decoration: none;"><span>🌐</span> Instagram</a></li>
+                    <li><a href="#" style="color: #289E53; text-decoration: none;"><span>🌐</span> Twitter</a></li>
+                </ul>
+            </div>
+            <div class="quick-links" style="flex: 1; min-width: 200px;">
+                <h3>Quick Links</h3>
+                <ul style="padding: 0; list-style: none;">
+                    <li><a href="#" style="color: #289E53; text-decoration: none;">Privacy Policy</a></li>
+                    <li><a href="#" style="color: #289E53; text-decoration: none;">Terms of Service</a></li>
+                    <li><a href="#" style="color: #289E53; text-decoration: none;">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center" style="margin-top: 20px; text-align: center;">
+            <p>&copy; 2025 Eco-Motion. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
